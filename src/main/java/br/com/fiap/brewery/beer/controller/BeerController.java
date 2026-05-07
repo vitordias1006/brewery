@@ -9,12 +9,11 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -40,5 +39,13 @@ public class BeerController {
                 return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    public ResponseEntity
+    @GetMapping
+    public ResponseEntity<Page<BeerResponse>>findAll(Pageable pageable){
+        return ResponseEntity.ok(beerService.findAll(pageable));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BeerResponse> findById(@PathVariable Long id){
+        return ResponseEntity.ok(beerService.findById(id));
+    }
 }
