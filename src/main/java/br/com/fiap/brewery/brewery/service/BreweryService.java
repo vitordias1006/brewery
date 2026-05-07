@@ -5,6 +5,7 @@ import br.com.fiap.brewery.brewery.dto.BreweryResponse;
 import br.com.fiap.brewery.brewery.model.Brewery;
 import br.com.fiap.brewery.brewery.repository.BreweryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;

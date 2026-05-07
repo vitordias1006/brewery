@@ -2,13 +2,12 @@ package br.com.fiap.brewery.beer.controller;
 
 import br.com.fiap.brewery.beer.dto.BeerRequest;
 import br.com.fiap.brewery.beer.dto.BeerResponse;
-import br.com.fiap.brewery.beer.model.Beer;
 import br.com.fiap.brewery.beer.service.BeerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -48,4 +47,25 @@ public class BeerController {
     public ResponseEntity<BeerResponse> findById(@PathVariable Long id){
         return ResponseEntity.ok(beerService.findById(id));
     }
+
+    @GetMapping("/brewery/{id}")
+    public ResponseEntity<BeerResponse> findByBreweryId(@PathVariable Long id){
+        return ResponseEntity.ok(beerService.findByBrewery(id));
+    }
+
+    @PutMapping("/{id}")
+    @CacheEvict(value = "brewery", allEntries = true)
+    public ResponseEntity<BeerResponse> atualizar(@PathVariable Long id,
+                                                  @RequestBody @Valid BeerRequest request){
+        BeerResponse response = beerService.update(id, request);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id){
+        beerService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
+
+
